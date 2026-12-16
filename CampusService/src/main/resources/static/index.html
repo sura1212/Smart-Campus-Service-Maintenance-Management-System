@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare | Maintenance System</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div>
+            <h1>CampusCare</h1>
+            <p>Campus Service & Maintenance Management System</p>
+        </div>
+        <span class="admin-badge">Management Portal</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <div id="message" class="message"></div>
+
+    <nav class="navigation">
+        <button onclick="show('dashboard')">Dashboard</button>
+        <button onclick="show('departments')">Departments</button>
+        <button onclick="show('assets')">Assets</button>
+        <button onclick="show('users')">Users</button>
+        <button onclick="show('requests')">Requests</button>
+        <button onclick="show('updates')">Maintenance Updates</button>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+        <div class="section-heading">
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Manage your campus maintenance activities.</p>
+            </div>
+        </div>
+
+        <div class="grid">
+
+            <div class="dashboard-card">
+                <div class="card-icon">🏢</div>
+                <h3>Departments</h3>
+                <p>Manage campus departments.</p>
+                <button onclick="show('departments')">
+                    Manage Departments
+                </button>
+                <button class="secondary"
+                    onclick="load('departments','departmentList')">
+                    View Data
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">💻</div>
+                <h3>Assets</h3>
+                <p>Manage campus equipment.</p>
+                <button onclick="show('assets')">
+                    Manage Assets
+                </button>
+                <button class="secondary"
+                    onclick="load('assets','assetList')">
+                    View Data
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">👥</div>
+                <h3>Users</h3>
+                <p>Manage students and staff.</p>
+                <button onclick="show('users')">
+                    Manage Users
+                </button>
+                <button class="secondary"
+                    onclick="load('users','userList')">
+                    View Data
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🛠️</div>
+                <h3>Requests</h3>
+                <p>Track maintenance requests.</p>
+                <button onclick="show('requests')">
+                    Manage Requests
+                </button>
+                <button class="secondary"
+                    onclick="load('requests','requestList')">
+                    View Data
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section id="departments" class="hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Department Management</h2>
+                <p>Create and view campus departments.</p>
+            </div>
+        </div>
+
+        <form onsubmit="createDepartment(event)">
+
+            <label>Department Name</label>
+            <input id="dname" placeholder="Enter department name" required>
+
+            <label>Building</label>
+            <input id="building" placeholder="Enter building name" required>
+
+            <label>Floor</label>
+            <input id="floor" type="number" min="0"
+                   placeholder="Enter floor number" required>
+
+            <button type="submit">+ Create Department</button>
+        </form>
+
+        <button class="secondary"
+            onclick="load('departments','departmentList')">
+            Refresh Departments
+        </button>
+
+        <pre id="departmentList">Department data will appear here...</pre>
+
+    </section>
+
+    <!-- ASSETS -->
+    <section id="assets" class="hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Asset Management</h2>
+                <p>Register and manage campus assets.</p>
+            </div>
+        </div>
+
+        <form onsubmit="createAsset(event)">
+
+            <label>Asset Name</label>
+            <input id="aname" placeholder="Enter asset name" required>
+
+            <label>Asset Type</label>
+            <select id="atype">
+                <option>ELECTRONIC</option>
+                <option>FURNITURE</option>
+                <option>EQUIPMENT</option>
+                <option>OTHER</option>
+            </select>
+
+            <label>Asset Code</label>
+            <input id="assetCode" placeholder="Enter asset code" required>
+
+            <label>Location</label>
+            <input id="location" placeholder="Enter asset location" required>
+
+            <label>Registration Date</label>
+            <input id="assetDate" type="date">
+
+            <label>Asset Status</label>
+            <select id="assetStatus">
+                <option>ACTIVE</option>
+                <option>INACTIVE</option>
+                <option>UNDER_MAINTENANCE</option>
+            </select>
+
+            <label>Department ID</label>
+            <input id="adept" type="number" min="1"
+                   placeholder="Enter department ID" required>
+
+            <button type="submit">+ Create Asset</button>
+
+        </form>
+
+        <button class="secondary"
+            onclick="load('assets','assetList')">
+            Refresh Assets
+        </button>
+
+        <pre id="assetList">Asset data will appear here...</pre>
+
+    </section>
+
+    <!-- USERS -->
+    <section id="users" class="hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>User Management</h2>
+                <p>Register and manage campus users.</p>
+            </div>
+        </div>
+
+        <form onsubmit="createUser(event)">
+
+            <label>Full Name</label>
+            <input id="fullname" placeholder="Enter full name" required>
+
+            <label>Email</label>
+            <input id="email" type="email"
+                   placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input id="password" type="password"
+                   placeholder="Enter password" required>
+
+            <label>Phone</label>
+            <input id="phone" type="tel" placeholder="Enter phone number">
+
+            <label>User Role</label>
+            <select id="role">
+                <option>STUDENT</option>
+                <option>FACULTY</option>
+                <option>TECHNICIAN</option>
+                <option>ADMIN</option>
+            </select>
+
+            <label>Department ID (Optional)</label>
+            <input id="udept" type="number"
+                   placeholder="Enter department ID">
+
+            <button type="submit">+ Create User</button>
+
+        </form>
+
+        <button class="secondary"
+            onclick="load('users','userList')">
+            Refresh Users
+        </button>
+
+        <pre id="userList">User data will appear here...</pre>
+
+    </section>
+
+    <!-- REQUESTS -->
+    <section id="requests" class="hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Maintenance Requests</h2>
+                <p>Create and track campus service requests.</p>
+            </div>
+        </div>
+
+        <form onsubmit="createRequest(event)">
+
+            <label>Request Title</label>
+            <input id="title" placeholder="Enter request title" required>
+
+            <label>Description</label>
+            <textarea id="description"
+                placeholder="Describe the maintenance problem"
+                required></textarea>
+
+            <label>Priority</label>
+            <select id="priority">
+                <option>LOW</option>
+                <option>MEDIUM</option>
+                <option>HIGH</option>
+                <option>URGENT</option>
+            </select>
+
+            <label>User ID</label>
+            <input id="requestUser" type="number" min="1"
+                   placeholder="Enter user ID" required>
+
+            <label>Asset ID</label>
+            <input id="requestAsset" type="number" min="1"
+                   placeholder="Enter asset ID" required>
+
+            <button type="submit">+ Create Request</button>
+
+        </form>
+
+        <button class="secondary"
+            onclick="load('requests','requestList')">
+            Refresh Requests
+        </button>
+
+        <pre id="requestList">Request data will appear here...</pre>
+
+        <h3>Assign a Technician</h3>
+        <form onsubmit="assignTechnician(event)">
+            <label>Request ID</label>
+            <input id="assignRequest" type="number" min="1"
+                   placeholder="Enter request ID" required>
+            <label>Technician User ID</label>
+            <input id="assignTechnician" type="number" min="1"
+                   placeholder="Enter technician user ID" required>
+            <button type="submit">Assign Technician</button>
+        </form>
+
+    </section>
+
+    <!-- MAINTENANCE UPDATES -->
+    <section id="updates" class="hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Maintenance Updates</h2>
+                <p>Track technician assignments and work progress.</p>
+            </div>
+        </div>
+
+        <form onsubmit="createUpdate(event)">
+
+            <label>Request ID</label>
+            <input id="updateRequest" type="number" min="1"
+                   placeholder="Enter request ID" required>
+
+            <label>Technician ID (Optional)</label>
+            <input id="updateTechnician" type="number" min="1"
+                   placeholder="Enter assigned technician ID" required>
+
+            <label>Work Description</label>
+            <textarea id="updateDescription"
+                placeholder="Enter work description"
+                required></textarea>
+
+            <label>Status</label>
+            <select id="updateStatus">
+                <option value="">No status change</option>
+                <option>IN_PROGRESS</option>
+                <option>RESOLVED</option>
+                <option>CLOSED</option>
+            </select>
+
+            <button type="submit">+ Add Maintenance Update</button>
+
+        </form>
+
+        <button class="secondary"
+            onclick="load('maintenance-updates','updateList')">
+            Refresh Updates
+        </button>
+
+        <pre id="updateList">Maintenance update data will appear here...</pre>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CampusCare | Campus Maintenance Management System</p>
+</footer>
+
+<script src="app.js?v=2"></script>
+
+</body>
+</html>
