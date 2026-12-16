@@ -1,6 +1,0 @@
-com\example\CampusService\Controller\UserController.class
-com\example\CampusService\Model\UserEnity.class
-com\example\CampusService\DAO\UserDAO.class
-com\example\CampusService\CampusServiceApplication.class
-com\example\CampusService\Service\UserService.class
-com\example\CampusService\Reponsitory\UserReponsitory.class
