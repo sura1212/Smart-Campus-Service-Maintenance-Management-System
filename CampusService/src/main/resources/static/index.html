@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare | Maintenance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">C</span>
+        <span><b>CampusCare</b><small>FACILITY SERVICES</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link" data-page="requests"><span class="nav-icon">▤</span> Service requests <span class="nav-count" id="requestNavCount">0</span></button>
+        <button class="nav-link" data-page="assets"><span class="nav-icon">▣</span> Assets</button>
+        <button class="nav-link" data-page="users"><span class="nav-icon">♙</span> Users & technicians</button>
+        <button class="nav-link" data-page="departments"><span class="nav-icon">⌂</span> Departments</button>
+        <button class="nav-link" data-page="updates"><span class="nav-icon">↻</span> Maintenance history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <b>Need a hand?</b>
+          <p>Contact your campus facility administrator for support.</p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">AD</div>
+          <div><b>Campus Admin</b><small id="roleLabel">Administrator</small></div>
+          <span class="profile-dot"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbTitle">Overview</b></div>
+        <div class="top-actions">
+          <label class="role-switch">View as
+            <select id="roleSelect">
+              <option value="ADMIN">Admin</option>
+              <option value="FACULTY">Faculty</option>
+              <option value="STUDENT">Student</option>
+              <option value="TECHNICIAN">Technician</option>
+            </select>
+          </label>
+          <button class="icon-button" id="refreshBtn" title="Refresh data">↻</button>
+          <div class="top-avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <section class="page-view active" id="page-dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow">CAMPUS OPERATIONS</div>
+              <h1>Good day, <span id="welcomeRole">Admin</span> <span class="wave">✦</span></h1>
+              <p class="muted">Here’s what’s happening across your campus today.</p>
+            </div>
+            <button class="btn btn-primary" id="dashboardCreateBtn">＋ Create request</button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total users</span><span class="stat-icon purple">♙</span></div><strong id="totalUsers">—</strong><small>Registered campus users</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Active assets</span><span class="stat-icon blue">▣</span></div><strong id="totalAssets">—</strong><small>Equipment in service</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Pending requests</span><span class="stat-icon orange">◷</span></div><strong id="pendingRequests">—</strong><small>Awaiting action</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Resolved requests</span><span class="stat-icon green">✓</span></div><strong id="resolvedRequests">—</strong><small>Successfully completed</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel recent-panel">
+              <div class="panel-heading"><div><h2>Recent requests</h2><p class="muted">Latest maintenance activity</p></div><button class="text-button" data-goto="requests">View all →</button></div>
+              <div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>ASSET / ISSUE</th><th>PRIORITY</th><th>STATUS</th></tr></thead><tbody id="recentRequestsBody"><tr><td colspan="4" class="empty-cell">Loading requests…</td></tr></tbody></table></div>
+            </article>
+            <article class="panel quick-panel">
+              <div class="panel-heading"><div><h2>Quick actions</h2><p class="muted">Common tasks</p></div></div>
+              <button class="quick-action" id="quickRequest"><span class="quick-icon lavender">＋</span><span><b>Raise a request</b><small>Report an issue with equipment</small></span><i>→</i></button>
+              <button class="quick-action" data-goto="assets"><span class="quick-icon sky">▣</span><span><b>View assets</b><small>Browse campus equipment</small></span><i>→</i></button>
+              <button class="quick-action" data-goto="updates"><span class="quick-icon mint">↻</span><span><b>Repair history</b><small>Review technician work notes</small></span><i>→</i></button>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-requests">
+          <div class="page-heading"><div><div class="eyebrow">WORK ORDERS</div><h1>Service requests</h1><p class="muted">Create, assign and monitor campus maintenance work.</p></div><button class="btn btn-primary" id="newRequestBtn">＋ New request</button></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="requestSearch" placeholder="Search by issue, request ID or asset…" /></div><select id="statusFilter"><option value="">All statuses</option><option>OPEN</option><option>ASSIGNED</option><option>IN_PROGRESS</option><option>RESOLVED</option><option>CLOSED</option></select><select id="priorityFilter"><option value="">All priorities</option><option>LOW</option><option>MEDIUM</option><option>HIGH</option></select></div>
+          <article class="panel"><div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>ISSUE</th><th>REPORTED BY</th><th>PRIORITY</th><th>STATUS</th><th>CREATED</th><th>ACTIONS</th></tr></thead><tbody id="requestsBody"><tr><td colspan="7" class="empty-cell">Loading…</td></tr></tbody></table></div></article>
+        </section>
+
+        <section class="page-view" id="page-assets">
+          <div class="page-heading"><div><div class="eyebrow">CAMPUS INVENTORY</div><h1>Assets</h1><p class="muted">Manage equipment and infrastructure across departments.</p></div><button class="btn btn-primary admin-only" id="newAssetBtn">＋ Register asset</button></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="assetSearch" placeholder="Search assets…" /></div><select id="assetStatusFilter"><option value="">All asset statuses</option><option>ACTIVE</option><option>INACTIVE</option></select></div>
+          <article class="panel"><div class="table-wrap"><table><thead><tr><th>ASSET</th><th>ASSET CODE</th><th>TYPE</th><th>DEPARTMENT</th><th>LOCATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="assetsBody"></tbody></table></div></article>
+        </section>
+
+        <section class="page-view" id="page-users">
+          <div class="page-heading"><div><div class="eyebrow">PEOPLE & ACCESS</div><h1>Users & technicians</h1><p class="muted">Manage campus users and technician assignments.</p></div><button class="btn btn-primary admin-only" id="newUserBtn">＋ Add user</button></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="userSearch" placeholder="Search name or email…" /></div><select id="userRoleFilter"><option value="">All roles</option><option>ADMIN</option><option>STUDENT</option><option>FACULTY</option><option>TECHNICIAN</option></select></div>
+          <article class="panel"><div class="table-wrap"><table><thead><tr><th>USER</th><th>EMAIL</th><th>PHONE</th><th>ROLE</th><th>DEPARTMENT ID</th><th>ACTIONS</th></tr></thead><tbody id="usersBody"></tbody></table></div></article>
+        </section>
+
+        <section class="page-view" id="page-departments">
+          <div class="page-heading"><div><div class="eyebrow">CAMPUS STRUCTURE</div><h1>Departments</h1><p class="muted">Organise assets and users by academic department.</p></div><button class="btn btn-primary admin-only" id="newDepartmentBtn">＋ Add department</button></div>
+          <article class="panel"><div class="table-wrap"><table><thead><tr><th>DEPARTMENT</th><th>BUILDING</th><th>FLOOR</th><th>ACTIONS</th></tr></thead><tbody id="departmentsBody"></tbody></table></div></article>
+        </section>
+
+        <section class="page-view" id="page-updates">
+          <div class="page-heading"><div><div class="eyebrow">REPAIR ACTIVITY</div><h1>Maintenance history</h1><p class="muted">A timeline of technician notes and status changes.</p></div></div>
+          <article class="panel"><div class="table-wrap"><table><thead><tr><th>UPDATE</th><th>REQUEST</th><th>TECHNICIAN</th><th>WORK NOTES</th><th>STATUS</th><th>UPDATED AT</th></tr></thead><tbody id="updatesBody"></tbody></table></div></article>
+        </section>
+      </section>
+      <footer class="footer">© 2026 CampusCare <span>Smart campus service & maintenance</span><span class="api-indicator" id="apiIndicator">● Connecting to API</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="eyebrow">CAMPUSCARE</div><h2 id="modalTitle">Create request</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <form id="requestForm">
+        <div class="form-grid">
+          <label class="full">Issue title<input name="title" required maxlength="150" placeholder="e.g. Projector not displaying" /></label>
+          <label class="full">Description<textarea name="description" required rows="3" placeholder="Describe the issue and any useful details…"></textarea></label>
+          <label>Priority<select name="priority" required><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option></select></label>
+          <label>Reported by<select name="userId" id="requestUserSelect" required><option value="">Select user</option></select></label>
+          <label class="full">Asset<select name="assetId" id="requestAssetSelect" required><option value="">Select an active asset</option></select></label>
+        </div>
+        <div class="form-error" id="formError"></div>
+        <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="submitRequestBtn">Submit request</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
